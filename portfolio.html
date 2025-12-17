@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Paaras Mishra | Portfolio</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+<!-- LEFT SECTION -->
+<div class="left">
+    <img src="phto.jpg" alt="Paaras Mishra" class="zoomable">
+
+    <h1>Paaras Mishra <br><span>(He/Him)</span></h1>
+    <p class="role">Undergrad CSE Engineer</p>
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mishrapaaras@gmail.com" target="_blank" class="btn">Email Me</a>
+
+    <div class="social">
+        <a href="https://www.instagram.com/paarasonherbss" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/paarasmishra" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/PaarasMishra2114" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+</div>
+    <!-- RIGHT SECTION -->
+    <div class="right">
+        <h2>About Me</h2>
+        <p>
+            B.Tech CSE (3rd Year) at RJIT | Quick to grasp concepts,
+            committed to continuous learning and skill development.
+        </p>
+
+        <div class="buttons">
+            <a href="ResumePM.pdf" target="_blank" class="btn dark">Resume (PDF)</a>
+            <a href="resume.html" class="btn dark">Portfolio</a>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- CERTIFICATIONS SLIDER -->
+    <section class="cert-section">
+        <h2>Certifications 🏅</h2>
+
+        <div class="cert-slider">
+            <div class="cert-slider-track">
+                <!-- First loop -->
+                <img src="aws cloud founation.jpg" alt="AWS Academy Cloud Foundations" class="zoomable">
+                <img src="aws machine learning.jpg" alt="AWS Academy Machine Learning Foundations" class="zoomable">
+                <img src="certification.jpg" alt="AWS Academy Data Center Technician" class="zoomable">
+                <img src="data centre technician aws.jpg" alt="Google Cloud Computing Certificate" class="zoomable">
+                <img src="gcp.jpg" alt="Google Cloud Study Jams" class="zoomable">
+                <img src="Google Cloud Study Jams Program 2023-24.jpg" alt="NxtWave AI Workshop" class="zoomable">
+                
+                <!-- Duplicate for smooth infinite scroll -->
+                <img src="aws cloud founation.jpg" alt="AWS Academy Cloud Foundations" class="zoomable">
+                <img src="aws machine learning.jpg" alt="AWS Academy Machine Learning Foundations" class="zoomable">
+                <img src="certification.jpg" alt="AWS Academy Data Center Technician" class="zoomable">
+                <img src="data centre technician aws.jpg" alt="Google Cloud Computing Certificate" class="zoomable">
+                <img src="gcp.jpg" alt="Google Cloud Study Jams" class="zoomable">
+                <img src="Google Cloud Study Jams Program 2023-24.jpg" alt="NxtWave AI Workshop" class="zoomable">
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO: FRIEND DETAILS FORM (STEP 3) -->
+    <section id="portfolio">
+        <h2>Friend Details</h2>
+        <p>Fill in your friend's details below to add them to your network.</p>
+        <form id="friend-form" class="friend-form" method="post" action="save_friend.php">
+            <div class="friend-form-group">
+                <label for="friend-name">Friend's Name</label>
+                <input type="text" id="friend-name" name="friendName" placeholder="e.g., Rahul Sharma" required>
+            </div>
+
+            <div class="friend-form-group">
+                <label for="friend-email">Email</label>
+                <input type="email" id="friend-email" name="friendEmail" placeholder="friend@example.com" required>
+            </div>
+
+            <div class="friend-form-group">
+                <label for="friend-phone">Phone</label>
+                <input type="tel" id="friend-phone" name="friendPhone" placeholder="Optional">
+            </div>
+
+            <div class="friend-form-group">
+                <label for="friend-college">College / School</label>
+                <input type="text" id="friend-college" name="friendCollege" placeholder="RJIT, Saraswati Academy, ...">
+            </div>
+
+            <div class="friend-form-group">
+                <label for="friend-city">City</label>
+                <input type="text" id="friend-city" name="friendCity" placeholder="City name">
+            </div>
+
+            <div class="friend-form-group">
+                <label for="friend-about">About Your Friend</label>
+                <textarea id="friend-about" name="friendAbout" rows="3" placeholder="What do they love to build or learn?"></textarea>
+            </div>
+
+            <button type="submit" class="btn dark">Submit Details</button>
+        </form>
+        <div id="friend-output" class="friend-output" aria-live="polite"></div>
+        <div id="xml-friend-output" class="friend-output" aria-live="polite"></div>
+    </section>
+
+<!-- Image zoom overlay -->
+<div id="img-overlay" class="img-overlay">
+    <span class="img-overlay-close">&times;</span>
+    <img class="img-overlay-content" alt="zoomed image">
+</div>
+
+<script>
+    // Click-to-zoom for any element with class "zoomable"
+    const overlay = document.getElementById('img-overlay');
+    const overlayImg = overlay.querySelector('.img-overlay-content');
+    const overlayClose = overlay.querySelector('.img-overlay-close');
+
+    document.addEventListener('click', function (e) {
+        const target = e.target;
+        if (target.classList && target.classList.contains('zoomable')) {
+            overlayImg.src = target.src;
+            overlay.classList.add('open');
+        }
+    });
+
+    overlayClose.addEventListener('click', function () {
+        overlay.classList.remove('open');
+    });
+
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) {
+            overlay.classList.remove('open');
+        }
+    });
+
+    // Step 4: Make the friend form interactive with JavaScript event handling
+    const friendForm = document.getElementById('friend-form');
+    const friendOutput = document.getElementById('friend-output');
+    const xmlFriendOutput = document.getElementById('xml-friend-output');
+
+    if (friendForm && friendOutput) {
+        friendForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('friend-name').value.trim();
+            const email = document.getElementById('friend-email').value.trim();
+            const phone = document.getElementById('friend-phone').value.trim();
+            const college = document.getElementById('friend-college').value.trim();
+            const city = document.getElementById('friend-city').value.trim();
+            const about = document.getElementById('friend-about').value.trim();
+
+            if (!name || !email) {
+                alert('Please fill in at least your friend\'s name and email.');
+                return;
+            }
+
+            const placeParts = [];
+            if (college) placeParts.push(college);
+            if (city) placeParts.push(city);
+
+            const placeText = placeParts.length ? `<p><strong>From:</strong> ${placeParts.join(', ')}</p>` : '';
+
+            friendOutput.innerHTML = `
+                <h3>Saved Friend</h3>
+                <div class="friend-card">
+                    <h4>${name}</h4>
+                    <p><strong>Email:</strong> ${email}${phone ? ` | <strong>Phone:</strong> ${phone}` : ''}</p>
+                    ${placeText}
+                    <p>${about || 'No description added yet.'}</p>
+                </div>
+                <p class="friend-note">Details are shown above. You can submit again to update them.</p>
+            `;
+
+            // Send the same data to the PHP backend (step 6)
+            const payload = new URLSearchParams();
+            payload.append('friendName', name);
+            payload.append('friendEmail', email);
+            payload.append('friendPhone', phone);
+            payload.append('friendCollege', college);
+            payload.append('friendCity', city);
+            payload.append('friendAbout', about);
+
+            fetch('save_friend.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: payload.toString()
+            }).catch(function (error) {
+                console.error('Error saving friend to database (step 6):', error);
+            });
+
+            friendForm.reset();
+            friendOutput.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    // Step 5: Load friend details from XML and connect to HTML
+    if (xmlFriendOutput) {
+        fetch('friends.xml')
+            .then(function (response) { return response.text(); })
+            .then(function (xmlText) {
+                var parser = new DOMParser();
+                var xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                var friendNode = xmlDoc.querySelector('friend');
+
+                if (!friendNode) return;
+
+                var name = friendNode.querySelector('name') ? friendNode.querySelector('name').textContent : '';
+                var email = friendNode.querySelector('email') ? friendNode.querySelector('email').textContent : '';
+                var phone = friendNode.querySelector('phone') ? friendNode.querySelector('phone').textContent : '';
+                var college = friendNode.querySelector('college') ? friendNode.querySelector('college').textContent : '';
+                var city = friendNode.querySelector('city') ? friendNode.querySelector('city').textContent : '';
+                var about = friendNode.querySelector('about') ? friendNode.querySelector('about').textContent : '';
+
+                var placeParts = [];
+                if (college) placeParts.push(college);
+                if (city) placeParts.push(city);
+                var placeText = placeParts.length ? `<p><strong>From:</strong> ${placeParts.join(', ')}</p>` : '';
+
+                xmlFriendOutput.innerHTML = `
+                    <h3>Example Friend (from XML)</h3>
+                    <div class="friend-card">
+                        <h4>${name}</h4>
+                        <p><strong>Email:</strong> ${email}${phone ? ` | <strong>Phone:</strong> ${phone}` : ''}</p>
+                        ${placeText}
+                        <p>${about || 'No description added yet.'}</p>
+                    </div>
+                    <p class="friend-note">This friend card is loaded from friends.xml using XML tags.</p>
+                `;
+            })
+            .catch(function (error) {
+                console.error('Error loading XML friend data:', error);
+            });
+    }
+</script>
+
+

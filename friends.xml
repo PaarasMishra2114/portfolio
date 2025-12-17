@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<friends>
+    <friend>
+        <name>Rahul Sharma</name>
+        <email>rahul.sharma@example.com</email>
+        <phone>+91-9876543210</phone>
+        <college>RJIT, Gwalior</college>
+        <city>Gwalior</city>
+        <about>Cloud enthusiast and coding buddy who loves building projects and learning new tech.</about>
+    </friend>
+</friends>
